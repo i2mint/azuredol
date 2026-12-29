@@ -12,6 +12,7 @@ See ``misc/docs/architecture.md`` Layer B. Codec / convenience layers live in
 
 from __future__ import annotations
 
+import re
 from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
 from typing import Any, Iterator, Optional, Union
@@ -28,7 +29,7 @@ from azure.storage.blob import (
 
 from dol import KvReader, KvPersister
 
-from azuredol.connection import AzureConnection
+from azuredol.connection import _HIDDEN, AzureConnection
 from azuredol.errors import (
     BlobNotFoundError,
     ContainerAlreadyExistsError,
@@ -422,9 +423,10 @@ class _AccountStoreBase:
         self._container_store_kwargs = dict(container_store_kwargs or {})
 
     def __repr__(self) -> str:
-        return (
-            f"{self.__class__.__name__}(account={self._service_client.account_name!r})"
-        )
+        name = self._service_client.account_name
+        if name is not None and not re.fullmatch(r"[\w.-]+", str(name)):
+            name = _HIDDEN  # the client reads it from the address, whatever that holds
+        return f"{self.__class__.__name__}(account={name!r})"
 
 
 class AccountCollection(_AccountStoreBase, KvReader):
