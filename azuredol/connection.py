@@ -119,6 +119,24 @@ def _default_aad_credential():
     return DefaultAzureCredential()
 
 
+_HIDDEN = "***"
+
+
+def _address_only(url: Optional[str]) -> Optional[str]:
+    """``url`` without its query, or ``***`` if it is not a plain web address.
+
+    >>> _address_only("https://example.invalid/path?a=b")
+    'https://example.invalid/path'
+    >>> _address_only("a=b;c=d")
+    '***'
+    """
+    if not url:
+        return None
+    address = str(url).partition("?")[0].partition("#")[0]
+    is_plain = address.lower().startswith(("https://", "http://"))
+    return address if is_plain and not set(address) & set("@;= ") else _HIDDEN
+
+
 @dataclass
 class AzureConnection:
     """Holds a resolved credential and a lazy ``BlobServiceClient``.
@@ -141,6 +159,18 @@ class AzureConnection:
     account_url: Optional[str] = None
     account_key: Optional[str] = None
     client_kwargs: dict = field(default_factory=dict)
+
+    def __repr__(self) -> str:
+        """Which fields are set, and the address. Secrets, and values that can hold one,
+        are not shown, since a repr ends up in logs, notebooks and tracebacks."""
+        shown = {
+            "account_url": _address_only(self.account_url),
+            "client_kwargs": sorted(map(str, self.client_kwargs)),
+        }
+        for name in ("credential", "connection_string", "account_key"):
+            shown[name] = _HIDDEN if getattr(self, name) is not None else None
+        fields = ", ".join(f"{k}={v!r}" for k, v in shown.items() if v)
+        return f"{type(self).__name__}({fields})"
 
     @cached_property
     def _resolved(self) -> dict:
@@ -202,6 +232,4 @@ class AzureConnection:
             return cls(**source)
         if source is None:
             return cls()
-        raise TypeError(
-            f"Cannot build AzureConnection from {type(source).__name__}: {source!r}"
-        )
+        raise TypeError(f"Cannot build AzureConnection from {type(source).__name__}")
