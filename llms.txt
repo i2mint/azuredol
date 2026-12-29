@@ -2,11 +2,10 @@
 
 > Azure Storage Data Object Layer
 
-
 ## Pages
 
 - [azuredol](index.html.md): Azure Storage Data Object Layer
-- [API reference](api.html.md): | &#96;azuredol&#96;   | Access Azure Blob Storage through a Mapping interface.   |
+- [API reference](api.html.md): | azuredol | Access Azure Blob Storage through a Mapping interface. |
 - [azuredol](_autosummary/azuredol.html.md): Access Azure Blob Storage through a Mapping interface.
 - [azuredol.base](_autosummary/azuredol.base.html.md): Close-to-metal Mapping stores over Azure Blob Storage.
 - [azuredol.connection](_autosummary/azuredol.connection.html.md): Connection-layer for azuredol.
@@ -15,8 +14,8 @@
 - [azuredol.ops](_autosummary/azuredol.ops.html.md): Key-taking and scope-wide operations, as free functions over the caller’s (possibly wrapped) store.
 - [azuredol.recipes](_autosummary/azuredol.recipes.html.md): Convenience wrappers and factories for azuredol.
 - [azuredol.testing](_autosummary/azuredol.testing.html.md): Testing helpers for azuredol — Azurite fixture and convenience builders.
-- [For AI agents](ai-agents.html.md): &#96;azuredol&#96; ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-11-21 17:30 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [For AI agents](ai-agents.html.md): azuredol ships artifacts for coding agents alongside its code. This page lists
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-29 19:50 UTC from commit 8267bb9 on branch master, for azure...
 
 ## Optional
 

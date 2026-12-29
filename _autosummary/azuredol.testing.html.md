@@ -14,7 +14,7 @@ need a live container should prototype with `dict()` per the dol convention.
 | [`mk_test_store`](#azuredol.testing.mk_test_store)([container, prefix, ...]) | Build a `ContainerStore` pointing at Azurite, ready for ad-hoc testing. |
 | [`pytest_azurite_connection`](#azuredol.testing.pytest_azurite_connection)()             | Importable as a pytest fixture body. Use it like::.                     |
 
-### azuredol.testing.azurite(container_name=None, , wait=5.0)
+### azuredol.testing.azurite(container_name=None, `*`, wait=5.0)
 
 Context manager that ensures Azurite is running for the duration.
 
@@ -43,7 +43,7 @@ Return True if the `docker` CLI is on PATH.
 * **Return type:**
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
-### azuredol.testing.mk_test_store(container=None, , prefix='', create_container_if_missing=True)
+### azuredol.testing.mk_test_store(container=None, `*`, prefix='', create_container_if_missing=True)
 
 Build a `ContainerStore` pointing at Azurite, ready for ad-hoc testing.
 

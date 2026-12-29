@@ -74,7 +74,7 @@ account-key string, connection string, SAS string, dict of kwargs,
 
 alias of [`str`](https://docs.python.org/3/builtins/stdtypes.html#str) | [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict) | [`Any`](https://docs.python.org/3/library/typing.html#typing.Any) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### azuredol.connection.resolve_credential(, credential=None, connection_string=None, account_url=None, account_key=None)
+### azuredol.connection.resolve_credential(`*`, credential=None, connection_string=None, account_url=None, account_key=None)
 
 Resolve a credential into a normalized form that can build a `BlobServiceClient`.
 

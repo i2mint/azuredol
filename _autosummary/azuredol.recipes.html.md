@@ -40,7 +40,7 @@ Pickle-typed values (Python objects ↔ bytes via `pickle`).
 
 Text-typed values (str ↔ bytes via UTF-8).
 
-### azuredol.recipes.azure_store(container, , prefix='', connection=None, credential=None, connection_string=None, account_url=None, account_key=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, value_codec=None)
+### azuredol.recipes.azure_store(container, `*`, prefix='', connection=None, credential=None, connection_string=None, account_url=None, account_key=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, value_codec=None)
 
 Build a ready-to-use `ContainerStore` (or codec-wrapped variant) in one call.
 

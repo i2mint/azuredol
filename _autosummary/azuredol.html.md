@@ -62,19 +62,19 @@ See `misc/docs/architecture.md` for the layered design.
 | [`ContainerNotEmptyError`](#azuredol.ContainerNotEmptyError)      | Raised on `del account_store[name]` when the container has blobs.      |
 | [`ContainerNotFoundError`](#azuredol.ContainerNotFoundError)      | Raised when a container does not exist.                                |
 
-### *class* azuredol.AccountCollection(connection=None, , container_store_cls=None, container_store_kwargs=None)
+### *class* azuredol.AccountCollection(connection=None, `*`, container_store_cls=None, container_store_kwargs=None)
 
 Bases: `_AccountStoreBase`, `KvReader`
 
 Mapping over container names in an account (iter / contains / len).
 
-### *class* azuredol.AccountReader(connection=None, , container_store_cls=None, container_store_kwargs=None)
+### *class* azuredol.AccountReader(connection=None, `*`, container_store_cls=None, container_store_kwargs=None)
 
 Bases: [`AccountCollection`](azuredol.base.html.md#azuredol.base.AccountCollection)
 
 Adds `__getitem__` returning a `ContainerStore` (or configured subclass).
 
-### *class* azuredol.AccountStore(connection=None, , container_store_cls=None, container_store_kwargs=None)
+### *class* azuredol.AccountStore(connection=None, `*`, container_store_cls=None, container_store_kwargs=None)
 
 Bases: [`AccountReader`](azuredol.base.html.md#azuredol.base.AccountReader), `KvPersister`
 
@@ -151,7 +151,7 @@ Raised on strict-create write attempts when the blob already exists.
 `KeyError` subclass for symmetry with `BlobNotFoundError` — both signal a
 key-vs-store mismatch.
 
-### *class* azuredol.BlobHandle(container, blob, , connection=None)
+### *class* azuredol.BlobHandle(container, blob, `*`, connection=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -178,18 +178,18 @@ Append bytes to an append-blob (creating it if absent).
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### copy_from(source_url, , requires_sync=None)
+#### copy_from(source_url, `*`, requires_sync=None)
 
 Server-side copy from a URL. Same-account = sync; cross-account = async (poll).
 
-#### create(data, , overwrite=False, \*\*kwargs)
+#### create(data, `*`, overwrite=False, \*\*kwargs)
 
 Strict-create variant of `write`; raises `BlobAlreadyExistsError` on conflict.
 
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### download_stream(, chunk_size=None)
+#### download_stream(`*`, chunk_size=None)
 
 Return a streaming downloader. Iterate chunks via `.chunks()` or `.readinto(fp)`.
 
@@ -197,14 +197,14 @@ Return a streaming downloader. Iterate chunks via `.chunks()` or `.readinto(fp)`
 
 Return `BlobProperties` (size, last_modified, etag, content_settings, metadata, …).
 
-#### read(, offset=None, length=None)
+#### read(`*`, offset=None, length=None)
 
 Download (possibly a range) and return bytes.
 
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-#### url(, expires_in=None)
+#### url(`*`, expires_in=None)
 
 Return the blob URL.
 
@@ -215,7 +215,7 @@ URL with read permission is generated. Otherwise the plain blob URL is returned
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-#### write(data, , blob_type=BlobType.BLOCKBLOB, overwrite=True, content_type=None, metadata=None, \*\*kwargs)
+#### write(data, `*`, blob_type=BlobType.BLOCKBLOB, overwrite=True, content_type=None, metadata=None, \*\*kwargs)
 
 Upload data; default overwrite=True for `MutableMapping` symmetry.
 
@@ -234,7 +234,7 @@ Bases: [`KeyError`](https://docs.python.org/3/builtins/exceptions.html#KeyError)
 
 Raised on strict-create attempts when the container already exists.
 
-### *class* azuredol.ContainerCollection(container, , prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
+### *class* azuredol.ContainerCollection(container, `*`, prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
 
 Bases: `_ContainerStoreBase`, `KvReader`
 
@@ -271,7 +271,7 @@ Bases: [`KeyError`](https://docs.python.org/3/builtins/exceptions.html#KeyError)
 
 Raised when a container does not exist.
 
-### *class* azuredol.ContainerReader(container, , prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
+### *class* azuredol.ContainerReader(container, `*`, prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
 
 Bases: [`ContainerCollection`](azuredol.base.html.md#azuredol.base.ContainerCollection)
 
@@ -283,7 +283,7 @@ and on typed-store classes, but not through every wrapper stack (a `dol` wrapper
 on an instance is not carried into the sub-store); [`azuredol.substore()`](#azuredol.substore) is the portable
 form and should be preferred (i2mint/azuredol#9).
 
-### *class* azuredol.ContainerStore(container, , prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
+### *class* azuredol.ContainerStore(container, `*`, prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
 
 Bases: [`ContainerReader`](azuredol.base.html.md#azuredol.base.ContainerReader), `KvPersister`
 
@@ -311,7 +311,7 @@ True
 For unit tests without Azurite, prototype with `dol`’s in-memory pattern:
 `wrap_kvs(dict(), ...)`.
 
-### azuredol.azure_func_service(rootfolder, extra_args='', , verbose=True, wait_for_log=None, timeout=30, print_output=True)
+### azuredol.azure_func_service(rootfolder, extra_args='', `*`, verbose=True, wait_for_log=None, timeout=30, print_output=True)
 
 Context manager to start an Azure Function host using `func start` in the specified folder.
 
@@ -330,7 +330,7 @@ Usage Example:
   : # Place code here to test the HTTP service.
     …
 
-### azuredol.azure_store(container, , prefix='', connection=None, credential=None, connection_string=None, account_url=None, account_key=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, value_codec=None)
+### azuredol.azure_store(container, `*`, prefix='', connection=None, credential=None, connection_string=None, account_url=None, account_key=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, value_codec=None)
 
 Build a ready-to-use `ContainerStore` (or codec-wrapped variant) in one call.
 
@@ -360,7 +360,7 @@ This is the “simple things simple” entry point. For complex configurations c
 * **Returns:**
   A `ContainerStore` instance, possibly codec-wrapped.
 
-### azuredol.delete_container(store, name, , force=False)
+### azuredol.delete_container(store, name, `*`, force=False)
 
 Delete container `name` (a key of `store`); with `force=True` cascade-delete its blobs.
 
@@ -373,7 +373,7 @@ The deletion is `del store[name]` on the caller’s own store, so a key codec ma
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### azuredol.resolve_credential(, credential=None, connection_string=None, account_url=None, account_key=None)
+### azuredol.resolve_credential(`*`, credential=None, connection_string=None, account_url=None, account_key=None)
 
 Resolve a credential into a normalized form that can build a `BlobServiceClient`.
 

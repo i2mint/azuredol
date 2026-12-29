@@ -7,7 +7,7 @@ Azure functions tools
 | [`azure_func_service`](#azuredol.functions.azure_func_service)(rootfolder[, extra_args, ...])   | Context manager to start an Azure Function host using `func start` in the specified folder.   |
 |------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
 
-### azuredol.functions.azure_func_service(rootfolder, extra_args='', , verbose=True, wait_for_log=None, timeout=30, print_output=True)
+### azuredol.functions.azure_func_service(rootfolder, extra_args='', `*`, verbose=True, wait_for_log=None, timeout=30, print_output=True)
 
 Context manager to start an Azure Function host using `func start` in the specified folder.
 

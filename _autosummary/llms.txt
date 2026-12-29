@@ -2,7 +2,6 @@
 
 > Azure Storage Data Object Layer
 
-
 ## Pages in this subsection
 
 - [azuredol](azuredol.html.md): Access Azure Blob Storage through a Mapping interface.

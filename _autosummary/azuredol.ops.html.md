@@ -34,7 +34,7 @@ escapes the cascade authorisation (the delete is then refused as non-empty, neve
 | [`substore`](#azuredol.ops.substore)(store, key)                         | The sub-store of `store` under `key` (a key ending in `'/'`), as the caller sees it.      |
 | [`walk`](#azuredol.ops.walk)(store[, delimiter])                     | Hierarchical walk (`BlobProperties` / `BlobPrefix` nodes) of `store`'s own scope.         |
 
-### azuredol.ops.delete_container(store, name, , force=False)
+### azuredol.ops.delete_container(store, name, `*`, force=False)
 
 Delete container `name` (a key of `store`); with `force=True` cascade-delete its blobs.
 

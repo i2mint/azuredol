@@ -22,19 +22,19 @@ See `misc/docs/architecture.md` Layer B. Codec / convenience layers live in
 | [`ContainerReader`](#azuredol.base.ContainerReader)(container, \*[, prefix, ...])     | Adds `__getitem__` (returns bytes) over `ContainerCollection`.                          |
 | [`ContainerStore`](#azuredol.base.ContainerStore)(container, \*[, prefix, ...])      | The primary read-write Mapping over an Azure container.                                 |
 
-### *class* azuredol.base.AccountCollection(connection=None, , container_store_cls=None, container_store_kwargs=None)
+### *class* azuredol.base.AccountCollection(connection=None, `*`, container_store_cls=None, container_store_kwargs=None)
 
 Bases: `_AccountStoreBase`, `KvReader`
 
 Mapping over container names in an account (iter / contains / len).
 
-### *class* azuredol.base.AccountReader(connection=None, , container_store_cls=None, container_store_kwargs=None)
+### *class* azuredol.base.AccountReader(connection=None, `*`, container_store_cls=None, container_store_kwargs=None)
 
 Bases: [`AccountCollection`](#azuredol.base.AccountCollection)
 
 Adds `__getitem__` returning a `ContainerStore` (or configured subclass).
 
-### *class* azuredol.base.AccountStore(connection=None, , container_store_cls=None, container_store_kwargs=None)
+### *class* azuredol.base.AccountStore(connection=None, `*`, container_store_cls=None, container_store_kwargs=None)
 
 Bases: [`AccountReader`](#azuredol.base.AccountReader), `KvPersister`
 
@@ -46,7 +46,7 @@ Mapping (in which case it is treated as an initial bulk-load).
 `__delitem__` refuses non-empty containers — call `azuredol.ops.delete_container(store, name, force=True)`
 to acknowledge a cascading delete. See `misc/docs/design_decisions.md` §12.
 
-### *class* azuredol.base.BlobHandle(container, blob, , connection=None)
+### *class* azuredol.base.BlobHandle(container, blob, `*`, connection=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -73,18 +73,18 @@ Append bytes to an append-blob (creating it if absent).
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### copy_from(source_url, , requires_sync=None)
+#### copy_from(source_url, `*`, requires_sync=None)
 
 Server-side copy from a URL. Same-account = sync; cross-account = async (poll).
 
-#### create(data, , overwrite=False, \*\*kwargs)
+#### create(data, `*`, overwrite=False, \*\*kwargs)
 
 Strict-create variant of `write`; raises `BlobAlreadyExistsError` on conflict.
 
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-#### download_stream(, chunk_size=None)
+#### download_stream(`*`, chunk_size=None)
 
 Return a streaming downloader. Iterate chunks via `.chunks()` or `.readinto(fp)`.
 
@@ -92,14 +92,14 @@ Return a streaming downloader. Iterate chunks via `.chunks()` or `.readinto(fp)`
 
 Return `BlobProperties` (size, last_modified, etag, content_settings, metadata, …).
 
-#### read(, offset=None, length=None)
+#### read(`*`, offset=None, length=None)
 
 Download (possibly a range) and return bytes.
 
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-#### url(, expires_in=None)
+#### url(`*`, expires_in=None)
 
 Return the blob URL.
 
@@ -110,14 +110,14 @@ URL with read permission is generated. Otherwise the plain blob URL is returned
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-#### write(data, , blob_type=BlobType.BLOCKBLOB, overwrite=True, content_type=None, metadata=None, \*\*kwargs)
+#### write(data, `*`, blob_type=BlobType.BLOCKBLOB, overwrite=True, content_type=None, metadata=None, \*\*kwargs)
 
 Upload data; default overwrite=True for `MutableMapping` symmetry.
 
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### *class* azuredol.base.ContainerCollection(container, , prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
+### *class* azuredol.base.ContainerCollection(container, `*`, prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
 
 Bases: `_ContainerStoreBase`, `KvReader`
 
@@ -139,7 +139,7 @@ the caller’s (possibly wrapped) store use `azuredol.ops.walk(store)`.
 * **Return type:**
   [`Iterator`](https://docs.python.org/3/library/typing.html#typing.Iterator)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]
 
-### *class* azuredol.base.ContainerReader(container, , prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
+### *class* azuredol.base.ContainerReader(container, `*`, prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
 
 Bases: [`ContainerCollection`](#azuredol.base.ContainerCollection)
 
@@ -151,7 +151,7 @@ and on typed-store classes, but not through every wrapper stack (a `dol` wrapper
 on an instance is not carried into the sub-store); [`azuredol.substore()`](azuredol.html.md#azuredol.substore) is the portable
 form and should be preferred (i2mint/azuredol#9).
 
-### *class* azuredol.base.ContainerStore(container, , prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
+### *class* azuredol.base.ContainerStore(container, `*`, prefix='', connection=None, create_container_if_missing=False, blob_type=BlobType.BLOCKBLOB, upload_kwargs=None, download_kwargs=None)
 
 Bases: [`ContainerReader`](#azuredol.base.ContainerReader), `KvPersister`
 
