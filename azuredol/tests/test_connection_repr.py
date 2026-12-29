@@ -2,6 +2,7 @@
 
 import dataclasses
 import pprint
+from types import SimpleNamespace
 
 import pytest
 
@@ -38,6 +39,8 @@ class _Extended(AzureConnection):
         f"https://name.example.invalid;AccountKey={SECRET}",
         f"https://{USER_INFO}%40name.example.invalid",
         f"https://{USER_INFO}",
+        f"https://{SECRET}?x@name.example.invalid",
+        f"https://{SECRET}#x@name.example.invalid",
         f"https://name.example.invalid,{SECRET}",
         f"https://name.example.invalid\nAccountKey:{SECRET}",
         f"https://name.example.invalid/%3Fsig%3D{SECRET}",
@@ -97,16 +100,35 @@ def test_a_plain_address_is_shown(url):
         repr(AzureConnection(account_url=url))
         == f"AzureConnection(account_url={url!r})"
     )
-    assert (
-        repr(AzureConnection(account_url=url + "?a=b#c"))
-        == f"AzureConnection(account_url={url!r})"
-    )
+    for tail in ("?a=b#c", "#c", "?"):
+        assert repr(AzureConnection(account_url=url + tail)) == repr(
+            AzureConnection(account_url=url)
+        )
 
 
 @pytest.mark.parametrize("name", ["credential", "connection_string", "account_key"])
 @pytest.mark.parametrize("value", [SECRET, ""])
 def test_a_secret_that_is_set_is_said_to_be_set(name, value):
     assert repr(AzureConnection(**{name: value})) == f"AzureConnection({name}='***')"
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://name:sEkR3t",
+        "https://name:123456",
+        "https://[sEkR3t]",
+        "https://n\u00e4me.example.invalid",
+    ],
+)
+def test_what_is_no_plain_address_is_hidden(url):
+    assert (
+        repr(AzureConnection(account_url=url)) == "AzureConnection(account_url='***')"
+    )
+
+
+def test_the_options_are_hidden_in_a_dataclass_that_extends_it():
+    assert "value" not in repr(_Extended(client_kwargs={"name": "value"}))
 
 
 def test_nothing_set():
@@ -131,9 +153,18 @@ def test_a_wrapped_client_has_a_repr():
     "url, shown",
     [
         ("https://name.blob.core.windows.net", "name"),
+        ("https://my-name.blob.core.windows.net", "my-name"),
         (f"https://{USER_INFO}@name.blob.core.windows.net", "***"),
+        ("https://name:sEkR3t.blob.core.windows.net", "***"),
     ],
 )
 def test_an_account_store_shows_a_plain_name_only(url, shown):
     store = AccountStore({"account_url": url, "account_key": "a2V5"})
     assert repr(store) == f"AccountStore(account={shown!r})"
+
+
+@pytest.mark.parametrize("name", [None, "name"])
+def test_an_account_store_shows_the_name_its_client_has(name):
+    store = AccountStore.__new__(AccountStore)
+    store._service_client = SimpleNamespace(account_name=name)
+    assert repr(store) == f"AccountStore(account={name!r})"

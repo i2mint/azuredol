@@ -424,7 +424,7 @@ class _AccountStoreBase:
 
     def __repr__(self) -> str:
         name = self._service_client.account_name
-        if name is not None and not re.fullmatch(r"[\w.-]+", name):
+        if name is not None and not re.fullmatch(r"[\w.-]+", str(name)):
             name = _HIDDEN  # the client reads it from the address, whatever that holds
         return f"{self.__class__.__name__}(account={name!r})"
 
